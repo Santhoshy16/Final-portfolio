@@ -179,7 +179,6 @@ footer{background:#fff}
     </nav>
     <div class="nav-cta">
       <a class="btn btn-dark" href="#contact">Get in Touch</a>
-      <span class="avatar" aria-hidden="true"></span>
     </div>
   </div>
 </header>
@@ -276,7 +275,7 @@ footer{background:#fff}
         <h2>Open to Design Opportunities</h2>
         <p>Have a project in mind or looking for a designer for your team? I’d love to connect and create something meaningful together.</p>
         <div class="cta-row">
-          <a class="btn btn-dark" href="mailto:santhoshyrameshbabu@gmail.com">
+          <a class="btn btn-dark" href="https://mail.google.com/mail/?view=cm&fs=1&to=santhoshyrameshbabu@gmail.com&su=Hello%20Santhoshy" target="_blank" rel="noopener">
             <svg width="16" height="13" viewBox="0 0 16 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="14" height="11" rx="1.5"/><path d="M1.5 2.5L8 7.5l6.5-5"/></svg>
             Let’s Talk
           </a>
@@ -332,6 +331,24 @@ footer{background:#fff}
     catch (e) { label.textContent = 'Press Ctrl/Cmd+C to copy'; }
     setTimeout(() => label.textContent = email, 1800);
   });
+  // Highlight the nav link of the section currently on screen
+  const navLinks = document.querySelectorAll('nav a');
+  const spots = [
+    { id: 'top',     el: document.querySelector('.hero') },
+    { id: 'about',   el: document.getElementById('about') },
+    { id: 'works',   el: document.getElementById('works') },
+    { id: 'contact', el: document.getElementById('contact') }
+  ];
+  function setActive() {
+    let current = 'top';
+    const y = window.scrollY + 140;
+    spots.forEach(s => { if (s.el && s.el.offsetTop <= y) current = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contact';
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  window.addEventListener('load', setActive);
+  setActive();
 </script>
 </body>
 </html>
